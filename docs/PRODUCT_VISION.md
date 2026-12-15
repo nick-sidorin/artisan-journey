@@ -1,227 +1,229 @@
 # Artisan Journey — Product Vision
 
-> Личный журнал ремесленного развития, торговли и приключений в World of Warcraft Forever.
+> A personal journal of crafting progression, trade, and adventures in World of Warcraft Forever.
 
 | | |
 | --- | --- |
-| Продукт | Artisan Journey |
-| Репозиторий | [nick-sidorin/artisan-journey](https://github.com/nick-sidorin/artisan-journey) |
-| Платформа | World of Warcraft Forever |
-| Папка аддона | `ArtisanJourney` |
-| Команда открытия | `/aj` |
-| Версия документа | 1.0 |
-| Дата | 15 декабря 2026 |
-| Статус | Исходное продуктовое видение; разработка ещё не начата на момент фиксации |
+| Product | Artisan Journey |
+| Repository | [nick-sidorin/artisan-journey](https://github.com/nick-sidorin/artisan-journey) |
+| Platform | World of Warcraft Forever |
+| Addon directory | `ArtisanJourney` |
+| Slash command | `/aj` |
+| Document version | 1.0 |
+| Date | December 15, 2026 |
+| Status | Initial product vision; development had not started when this vision was recorded |
 
-Этот документ фиксирует решения и идеи из первоначального обсуждения продукта. Он должен служить постоянной точкой отсчёта для последующих обсуждений, проектирования интерфейса и разработки. Это не техническая спецификация уже работающего аддона. Предлагаемые поставщики данных, функции API, источники рецептов и механизмы учёта торговли должны быть проверены на реальном клиенте Forever. Открытые вопросы не следует считать решёнными.
+This document captures the decisions and ideas from the initial product discussion. It serves as a permanent reference for subsequent discussions, interface design, and development. It is not a technical specification of an already working addon. Proposed data providers, API functions, recipe sources, and trade tracking mechanisms must be validated in the actual Forever client. Open questions must not be treated as resolved.
 
-## 1. Идея и миссия
+All project documentation and repository content are maintained in English. This convention is independent of the language used in product discussions or in the in-game interface.
 
-Artisan Journey — персональный игровой помощник, который превращает изучение профессий и коллекционирование рецептов в осмысленное путешествие по Азероту.
+## 1. Idea and Mission
 
-Игрок видит, чему уже научился его персонаж, какие знания ещё доступны, какие из них он хочет приобрести в первую очередь и куда для этого отправиться. Он может следить за своими профессиональными успехами, анализировать заработок, планировать следующие приключения и обмениваться актуальными игровыми данными с ChatGPT.
+Artisan Journey is a personal in-game companion that turns profession progression and recipe collecting into a meaningful journey through Azeroth.
 
-Это не просто энциклопедия рецептов, не калькулятор самой быстрой прокачки и не инструмент для максимизации прибыли любой ценой.
+The player can see what their character has already learned, what knowledge is still available, which recipes they want to acquire first, and where to go to obtain them. They can track their professional achievements, analyze earnings, plan their next adventures, and exchange current game data with ChatGPT.
 
-**Names in Red — история сражений персонажа. Artisan Journey — история его развития и планов.**
+It is not merely a recipe encyclopedia, a speed-leveling calculator, or a tool for maximizing profit at any cost.
 
-Долгосрочное видение — личный журнал Азерота: профессии являются первой предметной областью, но в будущем журнал может охватывать желаемую экипировку, репутации, путешествия, незавершённые дела и любые собственные игровые цели.
+**Names in Red tells the story of a character's battles. Artisan Journey tells the story of their development and plans.**
 
-## 2. Почему возник продукт
+The long-term vision is a personal journal of Azeroth: professions are the first domain, but the journal may eventually cover desired equipment, reputations, journeys, unfinished business, and any personal in-game goals.
 
-Исходный сценарий — ночная эльфийка-охотница Велена Синдориэль, изучающая наложение чар и инженерное дело. Игрок предпочитает медленное, иммерсивное прохождение, самостоятельные путешествия и развитие персонажа, а не гонку к максимальному уровню.
+## 2. Why the Product Exists
 
-По мере развития наложения чар появилась отдельная цель: собирать редкие формулы, зачаровывать экипировку себе и брату, а также оказывать услуги другим игрокам.
+The original scenario centers on Velena Sindoriel, a night elf hunter learning Enchanting and Engineering. The player prefers slow, immersive gameplay, independent exploration, and character development rather than racing to the maximum level.
 
-Показательный эпизод: добыча рецепта на +15 ловкости для двуручного оружия потребовала около четырёх часов фарма в Пылевых топях, смены слоёв и сражений с Ордой за места появления мобов. Это почти отбило желание играть. На следующий день игроки сами нашли зачарователя через внешний сервис, связались с ним и стали рекомендовать друг другу. Продажа услуг вернула интерес к профессии.
+As Enchanting progressed, a separate goal emerged: collecting rare formulas, enchanting equipment for the player and their brother, and offering services to other players.
 
-В торговле возникли новые сигналы спроса: клиенты спрашивали +25 ловкости на двуручное оружие, +9 защиты на наручи, усиления других слотов. Стало понятно, что профессиональное развитие можно планировать по личным потребностям и реальному спросу, не превращая его в бесконечный фарм.
+One illustrative episode was acquiring the +15 Agility enchant for two-handed weapons. It took roughly four hours of farming in Dustwallow Marsh, switching layers, and fighting Horde players over spawn locations. It almost made the player lose interest in the game. The following day, players independently found the enchanter through an external service, contacted them, and started recommending their services to others. Selling enchantments restored interest in the profession.
 
-Первоначально список интересных формул был оформлен в Excel (42 рецепта, статусы, источники и маршрут). Этот формат не прижился: нет установленного Excel, правки в просмотрщике ChatGPT не сохранились, ручная синхронизация неудобна. Список в чате также теряется по мере смены тем и исчерпания контекста.
+Trade also revealed new demand signals: customers asked for +25 Agility on two-handed weapons, +9 Defense on bracers, and enhancements for other equipment slots. It became clear that profession progression could be planned around personal needs and actual customer demand without turning it into endless farming.
 
-Существующие аддоны частично решают задачи, но не дают желаемого пользовательского опыта:
+Initially, the list of interesting formulas was organized in Excel (42 recipes, statuses, sources, and a route). That format did not work out: Excel was not installed, edits in the ChatGPT viewer were not saved, and manual synchronization was inconvenient. A list maintained in chat is also easy to lose as topics change and the conversation context runs out.
 
-- Enchanting Ledger полезен как журнал продаж и каталог источников рецептов. В процессе использования игрок не нашёл удобного способа закреплять нужные формулы и выстраивать собственный упорядоченный список целей.
-- Forever Enchanting и Recipe Collector рассматривались как варианты с избранным, отслеживанием рецептов и другими функциями. Игроку не понравились их интерфейсы: сложность восприятия, неудобство и визуальная перегруженность.
-- Нужен не ещё один список всех неизвестных рецептов, а личный роудмап, который отражает выбор самого игрока.
+Existing addons partially address these needs but do not provide the desired user experience:
 
-Главный вывод: прогресс должен храниться внутри игры и обновляться автоматически, а цели должны быть управляемыми, понятными и приятными визуально.
+- Enchanting Ledger is useful as a sales ledger and recipe source catalog. While using it, the player did not find a convenient way to pin desired formulas and arrange them in a personal, ordered list of goals.
+- Forever Enchanting and Recipe Collector were considered as alternatives with favorites, recipe tracking, and other features. The player disliked their interfaces because they were difficult to understand, inconvenient, and visually cluttered.
+- The need is not for yet another list of every unknown recipe, but for a personal roadmap reflecting the player's own choices.
 
-## 3. Целевая аудитория и позиционирование
+The main conclusion: progress should be stored in-game and updated automatically, while goals should be manageable, understandable, and visually pleasing.
 
-Первый и главный пользователь — владелец проекта. Аддон создаётся для его собственного удобства и удовольствия от игры. Публичный репозиторий не означает обязательства выпускать аддон для широкой аудитории.
+## 3. Target Audience and Positioning
 
-Начальная персона — Велена Синдориэль, охотница с наложением чар и инженерным делом. В перспективе — другие персонажи семьи Синдориэль, в том числе Элория, занимающаяся торговлей, и их отдельные профессии и цели.
+The first and primary user is the project owner. The addon is being created for their own convenience and enjoyment of the game. A public repository does not imply a commitment to releasing the addon to a broad audience.
 
-Не требуется на первом этапе учитывать запросы массового сообщества, оптимизировать скачивания, публиковать проект на CurseForge, поддерживать все версии WoW или создавать универсальную систему настроек.
+The initial persona is Velena Sindoriel, a hunter with Enchanting and Engineering. Other members of the Sindoriel family may be supported later, including Eloria, who focuses on trading, along with their individual professions and goals.
 
-Продуктовые решения принадлежат владельцу проекта. ChatGPT помогает формировать видение, сценарии, дизайн и анализировать данные; Codex отвечает за инженерную реализацию и технические исследования. Владелец проверяет результат непосредственно в игре и принимает продуктовые решения. Продуктовые документы ведутся отдельно от задач инженерной реализации.
+The initial stage does not require addressing requests from the wider community, optimizing download numbers, publishing on CurseForge, supporting every version of WoW, or building a universal settings system.
 
-## 4. Принципы продукта
+Product decisions belong to the project owner. ChatGPT helps shape the vision, scenarios, design, and data analysis; Codex handles engineering implementation and technical research. The owner validates the results in the actual game and makes product decisions. Product documents are maintained separately from engineering implementation tasks.
 
-1. **Personal first.** Делать так, как удобно владельцу, а не гипотетическим тысячам пользователей.
-2. **Игра, а не работа.** Цели помогают выбирать приключения, а не заставляют выполнять обязательные ежедневные задания или фармить рецепт любой ценой.
-3. **Визуальная ясность.** Простота, атмосферность, аккуратная композиция и понятная иерархия важнее количества функций на экране.
-4. **Автоматизация фактов, ручной выбор намерений.** Игра определяет изученные рецепты и реальные сделки; игрок сам выбирает цели, их порядок и причины.
-5. **Достоверность.** Не выдавать неизвестные или устаревшие сведения за подтверждённые. Не смешивать данные Classic, Retail и Forever без маркировки.
-6. **Локальное хранение.** Повседневное использование не зависит от Excel, веб-сайтов, ChatGPT или постоянного подключения к внешнему API.
-7. **Переносимость.** Версионированный обмен JSON обеспечивает связь с ChatGPT и перенос личных планов без ручного переписывания.
-8. **Расширяемость без преждевременной сложности.** Начать с наложения чар, но не замыкать архитектуру на одном типе профессии или цели.
-9. **Без вмешательства в игру.** Не автоматизировать покупки, торговлю, перемещение и фарм. Не превращать рекомендации в принудительные маршруты.
+## 4. Product Principles
 
-## 5. Основная навигация
+1. **Personal first.** Build for the owner's convenience rather than hypothetical thousands of users.
+2. **A game, not a job.** Goals help the player choose adventures; they must not impose mandatory daily tasks or require farming a recipe at any cost.
+3. **Visual clarity.** Simplicity, atmosphere, careful composition, and a clear hierarchy matter more than the number of features on screen.
+4. **Automate facts, let the player choose intentions.** The game determines learned recipes and actual transactions; the player chooses goals, their order, and their reasons.
+5. **Reliability.** Do not present unknown or outdated information as confirmed. Do not mix Classic, Retail, and Forever data without labeling its origin.
+6. **Local storage.** Everyday use must not depend on Excel, websites, ChatGPT, or a continuous connection to an external API.
+7. **Portability.** Versioned JSON exchange enables communication with ChatGPT and transfer of personal plans without manual re-entry.
+8. **Extensibility without premature complexity.** Start with Enchanting, but do not restrict the architecture to one profession or goal type.
+9. **No gameplay automation.** Do not automate purchases, trading, movement, or farming. Do not turn recommendations into compulsory routes.
 
-Предполагается самостоятельное окно в стилистике Warcraft, как у Names in Red, а не перегруженная панель настроек или обязательная модификация штатного окна профессии.
+## 5. Main Navigation
 
-| Раздел | Назначение | Горизонт |
+The proposed interface is a standalone window in the Warcraft aesthetic, similar to Names in Red, rather than a cluttered settings panel or a mandatory modification of the default profession window.
+
+| Section | Purpose | Horizon |
 | --- | --- | --- |
-| Рецепты | Каталог изученных и неизученных рецептов | Первая версия |
-| Мои цели | Персональный упорядоченный список желаемых рецептов | Первая версия |
-| Торговля | История сделок, клиенты, статистика заработка | Первая версия, после основного роудмапа |
-| Журнал | Произвольные цели, заметки и планы приключений | Будущие версии |
+| Recipes | Catalog of learned and unlearned recipes | Initial release |
+| My Goals | Personal ordered list of desired recipes | Initial release |
+| Trade | Transaction history, customers, and earnings statistics | Initial release, after the core roadmap |
+| Journal | Custom goals, notes, and adventure plans | Future releases |
 
-Русский интерфейс должен быть полноценным и понятным. Названия рецептов желательно получать в локали игрового клиента, с возможностью хранить английское название или ссылку для поиска источника. Название продукта — Artisan Journey, без апострофа. Точный внешний вид и финальные названия элементов будут уточняться на этапе дизайна.
+The Russian in-game interface should be complete and easy to understand. Recipe names should preferably come from the game client's locale, with the option of retaining an English name or a reference link for looking up sources. The product name is Artisan Journey, without an apostrophe. The exact visual appearance and final UI labels will be refined during design.
 
-## 6. Рецепты — каталог профессий
+## 6. Recipes — Profession Catalog
 
-### 6.1. Основной сценарий
+### 6.1. Primary Scenario
 
-Игрок открывает окно, выбирает профессию, видит полный каталог её рецептов, включая те, которые ещё не знает. Находит нужный рецепт, изучает требования и источник получения и в одно понятное действие добавляет его в личные цели.
+The player opens the window, selects a profession, and sees its complete recipe catalog, including recipes they have not learned. They find a desired recipe, review its requirements and acquisition source, and add it to their personal goals in one clear action.
 
-Каталог должен быть удобен даже без предварительной подготовки списка целей. Это справочник, который помогает ответить на вопросы «что существует?», «что я уже умею?», «где раздобыть недостающее?».
+The catalog should be useful even before a goal list has been created. It is a reference that answers the questions: "What exists?", "What do I already know?", and "Where can I obtain what is missing?"
 
-### 6.2. Содержимое записи рецепта
+### 6.2. Recipe Record Contents
 
-- Стабильный идентификатор заклинания/рецепта и профессии; отдельный ID предмета-формулы, если известен.
-- Локализованное название, иконка, категория, слот экипировки или тип создаваемого предмета.
-- Бонусы и эффект (включая разные ранги, если применимо).
-- Требуемый навык, специализация, уровень персонажа и другие условия, если они известны.
-- Необходимые реагенты и количества.
-- Статус изучения текущим персонажем.
-- Источник или несколько источников получения: наставник, торговец, репутация, квест, выпадение с моба/босса, аукцион и другие применимые способы.
-- Локация, NPC, координаты, репутация, стоимость формулы, шанс выпадения, тип привязки — только если достоверно известны.
-- Доступность в текущей версии Forever; недоступные или непроверенные рецепты должны быть явно различимы.
-- Ссылка на справочник, происхождение данных, версия/дата их получения и достоверность.
+- Stable spell/recipe and profession identifiers; a separate formula item ID when known.
+- Localized name, icon, category, equipment slot, or type of crafted item.
+- Bonuses and effects, including different ranks where applicable.
+- Required skill, specialization, character level, and other prerequisites when known.
+- Required reagents and quantities.
+- Learned status for the current character.
+- One or more acquisition sources: trainer, vendor, reputation, quest, mob/boss drop, auction house, or other applicable methods.
+- Zone, NPC, coordinates, reputation, formula cost, drop chance, and binding type, only when reliably known.
+- Availability in the current Forever version; unavailable or unverified recipes must be clearly distinguishable.
+- Reference link, data provenance, version or retrieval date, and reliability.
 
-Название не должно быть ключом: локализация, изменение текста и совпадающие имена не должны создавать дубликаты или ломать пользовательские цели.
+Names must not be used as keys: localization, text changes, and identical names must not create duplicates or break personal goals.
 
-### 6.3. Навигация и фильтры
+### 6.3. Navigation and Filters
 
-Предусматриваются поиск по названию и эффекту, фильтры по профессии, статусу изучения, категории/слоту, типу источника и, если данные позволяют, локации и требованиям. Для наложения чар важно чётко разделять одноручное и двуручное оружие, наручи, перчатки, нагрудник, сапоги, плащ и ожерелья. Игроку не должно приходиться угадывать, почему нужная формула скрыта фильтром.
+Provide search by name and effect, filters by profession, learned status, category/slot, source type, and, where data permits, location and requirements. For Enchanting, it is important to clearly distinguish one-handed and two-handed weapons, bracers, gloves, chest, boots, cloak, and necklaces. The player should not have to guess why a desired formula is hidden by a filter.
 
-Целевые состояния: изучено, не изучено, статус пока неизвестен. Дополнительно — текущая доступность, недостаточный навык и отсутствие сведений об источнике. Эти состояния независимы: например, неизвестный источник не означает неизвестный статус изучения.
+Core states: learned, unlearned, and status not yet known. Additional states include current availability, insufficient skill, and missing source information. These states are independent: for example, an unknown source does not mean an unknown learned status.
 
-В каталоге нужен видимый индикатор, что рецепт уже добавлен в личные цели, и возможность его снять. Избранное для изученных рецептов может быть полезно, но не является заменой списку целей; решение о необходимости отдельного избранного остаётся открытым.
+The catalog needs a visible indicator showing that a recipe has already been added to personal goals, along with the ability to remove it. Favorites for learned recipes may be useful, but they are not a replacement for the goal list; whether separate favorites are necessary remains open.
 
-### 6.4. Синхронизация
+### 6.4. Synchronization
 
-Получать сведения о навыке и изученных рецептах из клиента, автоматически обновлять их при открытии профессии и изучении новых рецептов; предоставить ручное повторное сканирование. До первого надёжного сканирования показывать неопределённое состояние, а не ложный нулевой прогресс. Не портить выбранные фильтры стандартного интерфейса.
+Retrieve skill and learned recipe information from the client, update it automatically when a profession is opened and when a new recipe is learned, and provide a manual rescan. Before the first reliable scan, show an unknown state rather than a false zero-progress state. Do not disrupt the selected filters of the default interface.
 
-## 7. Мои цели — сердце продукта
+## 7. My Goals — The Heart of the Product
 
-### 7.1. Требования
+### 7.1. Requirements
 
-- Добавить любой интересный неизученный рецепт из каталога в собственный список.
-- Удалить цель, не меняя состояние изучения рецепта.
-- Вручную изменять порядок целей (предпочтительно перетаскиванием; кнопки вверх/вниз являются возможным запасным вариантом).
-- Видеть собственный порядок независимо от уровня сложности, алфавита, редкости или объективной ценности.
-- При желании записать причину цели: для себя, для брата, для продажи, запрос клиента или другое личное примечание.
-- Видеть источник, локацию, навык, репутационные и прочие требования прямо в списке либо в деталях.
-- При подтверждённом изучении рецепта автоматически переносить цель в завершённые, сохраняя историю.
-- Показывать активные цели, завершённые и все цели; отображать понятный прогресс (например, 2 из 7).
-- Сохранять список, порядок и заметки между игровыми сессиями независимо от обновления каталога.
-- Группировать цели по локациям или показывать связанные цели в одной зоне, не разрушая ручной порядок основного списка.
+- Add any interesting unlearned recipe from the catalog to a personal list.
+- Remove a goal without changing the recipe's learned status.
+- Manually reorder goals, preferably by dragging and dropping; up/down buttons are a possible fallback.
+- Preserve the player's chosen order independently of difficulty, alphabetical order, rarity, or objective value.
+- Optionally record a reason for the goal: personal use, for the player's brother, for sale, customer demand, or another personal note.
+- See the source, location, skill, reputation, and other requirements directly in the list or in its details.
+- Automatically move a goal to completed when learning the recipe is confirmed, retaining its history.
+- Show active, completed, and all goals; display understandable progress (for example, 2 of 7).
+- Preserve the list, order, and notes between game sessions independently of catalog updates.
+- Group goals by location or show related goals in the same zone without disrupting the manual order of the main list.
 
-Отметка «изучено» в концептуальном макете была интерактивной для демонстрации. В реальной игре источником факта изучения остаётся API; ручная отметка не должна подменять истинное состояние. Для произвольных будущих целей ручное завершение, наоборот, необходимо.
+The "learned" checkbox in the conceptual mockup was interactive for demonstration purposes. In the actual game, the API remains the source of truth for learned status; a manual checkmark must not override that fact. For future custom goals, on the other hand, manual completion is necessary.
 
-### 7.2. Путешествия и карта
+### 7.2. Journeys and the Map
 
-Можно выбрать несколько целей в одной зоне, совместить их с заданиями, репутацией и обычным исследованием мира. В перспективе — поставить точку на игровой карте по достоверным координатам источника.
+The player can select several goals in the same zone and combine them with quests, reputation progression, and regular world exploration. A future feature could place a waypoint on the in-game map using reliable source coordinates.
 
-Не полагаться на чат-команду `/mappin`: в реальном клиенте пользователя она не работала. У Names in Red уже есть рабочий сценарий установки точки по месту стычки; его технический подход можно исследовать в собственном репозитории и переиспользовать, если применимо. Точные возможности API для карты требуют проверки. Не показывать ложные точные координаты, если известна только зона.
+Do not rely on the `/mappin` chat command: it did not work in the user's actual client. Names in Red already has a working scenario for placing a waypoint at the location of a skirmish; its technical approach can be investigated in the owner's repository and reused if applicable. Exact map API capabilities require verification. Do not display falsely precise coordinates when only the zone is known.
 
-### 7.3. Сигналы спроса
+### 7.3. Demand Signals
 
-Отдельная перспективная функция — вручную регистрировать запрос клиента на пока неизвестные чары, например нажатием «Спрашивали» у рецепта. Хранить счётчик запросов и использовать его как подсказку к приоритизации. Игрок всегда решает, хочет ли менять порядок целей. Запрос не является выполненной сделкой и не должен увеличивать выручку.
+A separate potential feature is the ability to manually record a customer request for an enchant the player does not yet know, for example by clicking a "Requested" control on the recipe. Store a request counter and use it as an input to prioritization. The player always decides whether to reorder their goals. A request is not a completed transaction and must not increase revenue.
 
-Автоматический разбор торгового чата не входит в исходный обязательный объём. Сначала достаточно ручной отметки.
+Automatic parsing of trade chat is not part of the initial mandatory scope. A manual indication is sufficient at first.
 
-### 7.4. Пример исходного роудмапа зачарователя
+### 7.4. Example Initial Enchanting Roadmap
 
-Это иллюстрация персонального списка, а не жёстко заданные данные, текущий прогресс или проверенный перечень источников. Цифры эффектов, навыков и расположение источников взяты из предыдущих обсуждений и требуют сверки с актуальным клиентом/каталогом.
+This is an illustration of a personal list, not hardcoded data, current progress, or a verified source catalog. The effect values, skill requirements, and source locations come from previous discussions and need to be checked against the current client/catalog.
 
-| Цель | Ориентир источника | Мотивация |
+| Goal | Indicative source | Motivation |
 | --- | --- | --- |
-| +25 ловкости на двуручное оружие | Древобрюхи, Осквернённый лес | Реальный спрос клиентов; личная экипировка |
-| +9 защиты на наручи | Торговая фракция, Красногорье | Реальный запрос клиента; танки |
-| +16 целительной силы на наручи | Гелкис, Пустоши | Дешёвые реагенты, услуги целителям |
-| +7 ловкости на наручи | Фурболги Мёртвого Леса | Для себя и брата; совмещение с репутацией |
-| +10 ловкости на перчатки | Азшара или аукцион | Для себя и продажи |
-| +15 силы на двуручное оружие | Наги, Фералас | Расширение ассортимента |
-| +15 ловкости на двуручное оружие | Разведчики Огненной Гривы, Пылевые топи | Уже получено в описанном игровом эпизоде |
+| +25 Agility on two-handed weapons | Timbermaw Hold, Felwood | Actual customer demand; personal equipment |
+| +9 Defense on bracers | Trade faction, Redridge Mountains | Actual customer request; tanks |
+| +16 Healing Power on bracers | Gelkis, Desolace | Inexpensive reagents; services for healers |
+| +7 Agility on bracers | Deadwood furbolgs | For the player and their brother; combine with reputation progression |
+| +10 Agility on gloves | Azshara or the auction house | Personal use and sales |
+| +15 Strength on two-handed weapons | Naga, Feralas | Expand the service offering |
+| +15 Agility on two-handed weapons | Firemane Scouts, Dustwallow Marsh | Already acquired in the gameplay episode described above |
 
-Дополнительные цели, обсуждавшиеся ранее: +5/+9 ловкости на наручи, +3/+5 ловкости на плащ, +15 ловкости на одноручное оружие, +5 ловкости на ожерелье, +8% скорости на сапоги, Revelation, Огненное оружие, Рыцарь (Crusader), +7 защиты на наручи, бонусы к характеристикам нагрудника, высокоуровневые чары на перчатки, бонус скорости верховой езды, формулы для заклинателей и целителей, включая новые рецепты торговых фракций. Не все формулы могут быть доступны в текущей фазе; не следует автоматически добавлять их в личные цели.
+Additional goals discussed earlier: +5/+9 Agility on bracers, +3/+5 Agility on cloak, +15 Agility on one-handed weapons, +5 Agility on necklaces, +8% movement speed on boots, Revelation, Fiery Weapon, Crusader, +7 Defense on bracers, chest attribute bonuses, high-level glove enchants, mounted movement speed bonuses, and formulas for spellcasters and healers, including new trade faction recipes. Not every formula may be available in the current phase; they should not be automatically added to personal goals.
 
-## 8. Торговля — личная книга доходов
+## 8. Trade — A Personal Earnings Ledger
 
-### 8.1. Ценность
+### 8.1. Value
 
-Игроку понравилось, что Enchanting Ledger считает, кому и за сколько он зачаровал предмет. Artisan Journey должен иметь собственную вкладку для этой задачи, с удобным интерфейсом и возможностью развивать её в связке с целями.
+The player liked Enchanting Ledger's ability to track whom they enchanted items for and how much they were paid. Artisan Journey should have its own section for this purpose, with a convenient interface and room to develop it alongside personal goals.
 
-### 8.2. История сделок
+### 8.2. Transaction History
 
-После успешной сделки с зачарованием автоматически сохранять:
+After a successful enchantment trade, automatically record:
 
-- Дату и время, персонажа-зачарователя и клиента (имя, фамилия/сервер, если доступны).
-- Идентификатор рецепта, название чар, предмет и слот, если API позволяет это определить.
-- Полученное золото в целых медных единицах; отдельно исходящую сумму при наличии и неопределённость при смешанных сделках.
-- Признак бесплатного зачарования и, если известно, принадлежность реагентов (свои или клиента).
-- Стабильный идентификатор записи/сделки, статус и возможность исправить ошибочную запись вручную.
+- Date and time, enchanting character, and customer (name, surname/realm if available).
+- Recipe ID, enchant name, item, and equipment slot, if the API allows these to be determined.
+- Gold received as integer copper units; separately record outgoing money when applicable and uncertainty in mixed transactions.
+- An indication of free enchantments and, when known, reagent ownership (the player's or the customer's).
+- A stable record/transaction identifier, status, and a way to correct an erroneous record manually.
 
-Учитывать только успешно завершённые сделки, не записывать отменённые, не дублировать данные при повторных событиях. Обычная передача денег или вещей без зачарования не должна становиться заказом. Зачарование своей вещи тоже не является продажей. При неоднозначной сделке не приписывать всю сумму определённой формуле без подтверждения.
+Count only successfully completed transactions; do not record cancellations or duplicate entries on repeated events. An ordinary exchange of money or items without an enchantment must not become an order. Enchanting one's own item is not a sale either. For an ambiguous transaction, do not attribute the entire amount to a particular formula without confirmation.
 
-### 8.3. Статистика и представление
+### 8.3. Statistics and Presentation
 
-- Общая выручка, число заказов, число уникальных клиентов.
-- Выручка за разные периоды, график по дням (например, за неделю).
-- Популярные рецепты: число заказов, суммарная выручка, средняя, минимальная и максимальная плата.
-- Последние сделки и подробная история с фильтрами по периоду, клиенту и рецепту.
-- Повторные клиенты — возможное развитие статистики.
-- Отдельное отображение бесплатных услуг; методика включения их в среднее должна быть понятна.
+- Total revenue, order count, and unique customer count.
+- Revenue over different periods and a daily chart (for example, for the past week).
+- Popular recipes: number of orders, total revenue, average, minimum, and maximum payment.
+- Recent transactions and detailed history with filters by period, customer, and recipe.
+- Repeat customers as a possible extension of the statistics.
+- Separate presentation of free services; how they are included in averages must be understandable.
 
-Макет интерфейса, обсуждавшийся ранее: верхняя строка из трёх показателей «Выручка», «Заказов», «Клиентов»; ниже компактный график дохода, список популярных чар с полосками и сумма/средняя плата, затем таблица последних сделок. Все демонстрационные цифры в макетах (128 золотых, 24 заказа и т. п.) были условными и не являются данными пользователя.
+The interface mockup discussed earlier featured a top row of three indicators ("Revenue", "Orders", "Customers"), followed by a compact income chart, a list of popular enchants with bars and total/average payment, and a recent transactions table. All demonstration figures in the mockups (128 gold, 24 orders, etc.) were illustrative and are not user data.
 
-### 8.4. Выручка и прибыль — разные вещи
+### 8.4. Revenue and Profit Are Different Things
 
-Первая реализация считает именно полученные деньги. Если клиент платит 10 золотых, а зачарователь использует собственные реагенты стоимостью 1,2 золотого, выручка равна 10, прибыль до других расходов — 8,8. Если стоимость реагентов неизвестна, прибыль неизвестна, а не равна выручке.
+The first implementation counts the actual money received. If a customer pays 10 gold and the enchanter uses their own reagents worth 1.2 gold, revenue is 10 and profit before other expenses is 8.8. If reagent cost is unknown, profit is unknown rather than equal to revenue.
 
-В перспективе можно добавить ручную стоимость материалов, указание чьих реагентов, расчёт себестоимости и чистой прибыли, возможно интеграцию с Auctionator и другими источниками цен. Рыночная цена не равна исторической цене покупки. Не обещать точный автоматический учёт себестоимости до исследования. Налог аукциона не относится к обычной прямой сделке, а любые фактические дополнительные расходы нужно учитывать отдельно.
+Future improvements may include manual material costs, reagent ownership, cost and net profit calculations, and possibly integration with Auctionator or other price sources. Market price is not the same as the historical purchase price. Do not promise accurate automatic cost accounting before research. Auction house fees do not apply to ordinary direct trades, and any actual additional expenses must be accounted for separately.
 
-### 8.5. Техническая гипотеза регистрации
+### 8.5. Technical Tracking Hypothesis
 
-Исследовать события `TRADE_SHOW`, `TRADE_ACCEPT_UPDATE`, `TRADE_CLOSED`, `TRADE_SKILL_CRAFT_BEGIN` и другие события торговли/успешного применения чар, функции `GetTargetTradeMoney()`, `GetTradeTargetItemInfo(7)` и доступные аналоги в Forever.
+Investigate `TRADE_SHOW`, `TRADE_ACCEPT_UPDATE`, `TRADE_CLOSED`, `TRADE_SKILL_CRAFT_BEGIN`, and other trade/successful enchantment events, along with `GetTargetTradeMoney()`, `GetTradeTargetItemInfo(7)`, and available equivalents in Forever.
 
-Предполагаемая схема: создать временную сессию сделки, собрать клиента, сумму, предмет и рецепт, подтвердить факт зачарования и успешной передачи, затем создать одну запись. Закрытие окна торговли или согласие сторон сами по себе не доказывают успех. Точные сигнатуры, порядок событий и способ отличить отмену от успеха требуют живой проверки.
+The proposed approach is to create a temporary trade session, collect the customer, amount, item, and recipe, confirm that the enchantment and transfer were successful, and then create a single record. Closing the trade window or acceptance by both parties alone does not establish success. Exact signatures, event order, and the mechanism for distinguishing a cancellation from success require live validation.
 
-Enchanting Ledger — функциональный референс, а не готовый исходный код для копирования. В предыдущем обсуждении его лицензия была указана как All Rights Reserved; необходимо перепроверить её перед любым использованием. Реализовать механизм самостоятельно, не заимствуя закрытый код или графические ресурсы.
+Enchanting Ledger is a functional reference, not a source of ready-made code to copy. Its license was described as All Rights Reserved in the previous discussion; verify the license again before any use. Implement the mechanism independently, without borrowing closed-source code or graphical assets.
 
-## 9. Обмен с ChatGPT
+## 9. Exchange with ChatGPT
 
-### 9.1. Экспорт
+### 9.1. Export
 
-Понятная кнопка «Экспорт» открывает поле с копируемым JSON. Пользователь выбирает нужный объём: актуальный прогресс профессии, цели, торговая статистика или диагностика. Экспорт должен работать без Excel и без внешнего приложения. В рамках WoW может потребоваться выделить текст и скопировать его обычной комбинацией клавиш.
+A clear "Export" button opens a field containing copyable JSON. The player selects the desired scope: current profession progress, goals, trade statistics, or diagnostic data. Export must work without Excel or an external application. Within WoW, the player may need to select the text and copy it using a standard keyboard shortcut.
 
-Сведения, необходимые для полезного анализа:
+Information needed for useful analysis:
 
-- Версия схемы, аддона, сборки игры и каталога, дата снимка.
-- Персонаж, уровень, профессии, текущий и максимальный навык.
-- Изученные recipe IDs, статус сканирования и, при необходимости, неизвестные статусы.
-- Цели, их порядок, заметки, статусы и завершённые цели.
-- По выбору игрока — история торговли, агрегированная статистика и сигналы спроса.
+- Schema, addon, game build, and catalog versions, and snapshot date.
+- Character, level, professions, and current and maximum skill.
+- Learned recipe IDs, scan status, and unknown statuses when necessary.
+- Goals, their order, notes, statuses, and completed goals.
+- Optionally, trade history, aggregate statistics, and demand signals.
 
-Имена клиентов могут быть исключены из экспорта по умолчанию или заменены анонимными идентификаторами; точная настройка приватности — предложение к дизайну. Не включать реальные пользовательские выгрузки в публичный GitHub-репозиторий без отдельного решения.
+Customer names may be excluded from exports by default or replaced by anonymous identifiers; the exact privacy controls are a design proposal. Do not include actual user exports in the public GitHub repository without a separate decision.
 
-Пример структуры (демонстрационные данные, не фактическая выгрузка):
+Example structure (demonstration data, not an actual export):
 
 ```json
 {
@@ -240,196 +242,196 @@ Enchanting Ledger — функциональный референс, а не г�
 }
 ```
 
-Формат будет уточнён при реализации. Пустой массив до сканирования нельзя трактовать как подтверждённое отсутствие изученных рецептов.
+The format will be refined during implementation. An empty array before scanning must not be interpreted as a confirmed absence of learned recipes.
 
-### 9.2. Сценарии анализа
+### 9.2. Analysis Scenarios
 
-Игрок присылает JSON в ChatGPT и получает рекомендации: какие интересные формулы ещё не изучены, какие доступны при текущем навыке, какие цели совместить в одну поездку, что полезно персонажу и брату, какие чары востребованы, сколько заработано и что имеет смысл изучить дальше. Снимок данных должен позволять продолжать обсуждение в другом чате без ручного восстановления списка.
+The player sends JSON to ChatGPT and receives recommendations: which interesting formulas remain unlearned, which are available at the current skill level, which goals can be combined in one journey, what is useful for the character and the player's brother, which enchants are in demand, how much has been earned, and what is worth learning next. The data snapshot must make it possible to continue the discussion in another chat without manually reconstructing the list.
 
-Рекомендации должны учитывать стиль игры, не только цену и мету. Рецепты, подтверждённые запросами клиентов, можно отличать от гипотез о спросе.
+Recommendations should take the player's gameplay style into account, not just price and the meta. Recipes with actual customer requests can be distinguished from hypotheses about demand.
 
-### 9.3. Импорт
+### 9.3. Import
 
-Обратный сценарий: ChatGPT подготавливает обновлённый список целей в JSON, игрок вставляет его в аддон и получает обновлённый роудмап. Это ключевое отличие от однонаправленного экспорта.
+The reverse scenario: ChatGPT prepares an updated goal list in JSON, the player pastes it into the addon, and the in-game roadmap is updated. This is a key distinction from one-way export.
 
-Технические требования: проверить схему, типы и идентификаторы; показать понятное предварительное изменение; не исполнять вставленный Lua/код; не сбрасывать существующие цели, заметки, историю и факты изучения без явного выбора пользователя. Неизвестные IDs или несовместимые версии должны вызывать понятную ошибку либо безопасно пропускаться с объяснением. Предлагаемый режим по умолчанию — объединение, а не бесконтрольная замена.
+Technical requirements: validate the schema, types, and identifiers; show a clear preview of changes; never execute pasted Lua/code; do not reset existing goals, notes, history, or learned facts without an explicit user choice. Unknown IDs or incompatible versions must cause an understandable error or be safely skipped with an explanation. The proposed default mode is merging rather than uncontrolled replacement.
 
-Прямого HTTP-доступа к ChatGPT из обычного игрового Lua API нет. Первая версия использует ручной обмен текстом; внешний мост, сервер или приложение не являются требованиями.
+The standard in-game Lua API does not provide direct HTTP access to ChatGPT. The first release uses manual text exchange; an external bridge, server, or application is not a requirement.
 
-## 10. Источники данных и техническое направление
+## 10. Data Sources and Technical Direction
 
-### 10.1. Разделить три задачи
+### 10.1. Separate Three Tasks
 
-| Данные | Предпочтительный источник |
+| Data | Preferred source |
 | --- | --- |
-| Что знает текущий персонаж | Игровой API, сканирование профессии |
-| Что вообще существует | Каталог стабильных recipe IDs из API/клиентских данных/поставщика |
-| Где и как получить | Источники игровых баз данных, подтверждённые сведения и дополнения |
+| What the current character knows | Game API, profession scanning |
+| What exists at all | Catalog of stable recipe IDs from API/client data/a provider |
+| Where and how to obtain it | Game database sources, confirmed information, and supplements |
 
-Данные клиента не обязательно содержат все серверные таблицы добычи, ассортимент торговцев и фактическую доступность формул в конкретной фазе. Полный каталог заклинаний не равен полному каталогу доступных рецептов. Необходимо хранить различие между клиентскими данными и источниками получения, полученными извне.
+Client data does not necessarily contain every server-side loot table, vendor inventory, or the actual availability of formulas in a particular phase. A complete spell catalog is not the same as a complete catalog of obtainable recipes. Distinguish client-derived data from externally obtained acquisition information.
 
-### 10.2. Игровой API
+### 10.2. Game API
 
-В первоначальном обсуждении рассматривался namespace `C_TradeSkillUI` и функции:
+The initial discussion considered the `C_TradeSkillUI` namespace and the following functions:
 
-| Кандидат | Назначение |
+| Candidate | Purpose |
 | --- | --- |
-| `C_TradeSkillUI.GetAllRecipeIDs()` | Перечисление рецептов |
-| `C_TradeSkillUI.GetRecipeInfo()` | Название, категория, статус изучения |
-| `C_TradeSkillUI.GetRecipeSchematic()` | Реагенты и структура рецепта |
-| `C_TradeSkillUI.GetRecipeLink()` | Ссылка на рецепт |
-| `C_TradeSkillUI.GetRecipeSourceText()` | Текст источника получения |
-| `NEW_RECIPE_LEARNED` | Сигнал обновления после изучения |
+| `C_TradeSkillUI.GetAllRecipeIDs()` | Enumerate recipes |
+| `C_TradeSkillUI.GetRecipeInfo()` | Name, category, learned status |
+| `C_TradeSkillUI.GetRecipeSchematic()` | Reagents and recipe structure |
+| `C_TradeSkillUI.GetRecipeLink()` | Recipe link |
+| `C_TradeSkillUI.GetRecipeSourceText()` | Acquisition source text |
+| `NEW_RECIPE_LEARNED` | Update signal after learning |
 
-Наличие и поведение этих функций в Forever не установлены в игровом клиенте. В частности, функции перечисления, ссылки и текста источника могли отсутствовать в опубликованном перечне одной из сборок. Даже если API возвращает много неизученных рецептов, текст источника может быть пустым или недостоверным. Нельзя переносить Retail-реализацию без проверки. Исследовать также альтернативные штатные API и FrameXML.
+The availability and behavior of these functions in Forever have not been established in the actual game client. In particular, enumeration, recipe link, and source text functions may have been absent from a published API list for one build. Even if the API returns many unlearned recipes, the source text may be empty or unreliable. Do not port a Retail implementation without validation. Investigate alternative default APIs and FrameXML as well.
 
-### 10.3. Кандидаты в поставщики каталога
+### 10.3. Candidate Catalog Providers
 
-Ссылки ниже сохранены из первоначального обсуждения как направления исследования, а не как подтверждённые зависимости. Их существование, доступность, покрытие Forever, условия лицензии, endpoint и формат данных необходимо проверить до интеграции.
+The links below are retained from the initial discussion as research directions, not confirmed dependencies. Their existence, availability, Forever coverage, licensing terms, endpoints, and data formats must be validated before integration.
 
-**A. [LibProfessionDB](https://www.curseforge.com/wow/addons/libprofessiondb)** — предпочтительный кандидат для технического исследования первой версии. В обсуждении фигурировало около 2 518 рецептов, 12 профессий, обновление 13 декабря 2026, лицензия MIT и поддержка источников/локализации. Эти сведения не проверены в настоящем документе. Если каталог пригоден и условия разрешают распространение, использовать его как встраиваемую зависимость за собственным интерфейсом, с атрибуцией. Не считать все записи Vanilla автоматически верными для Forever.
+**A. [LibProfessionDB](https://www.curseforge.com/wow/addons/libprofessiondb)** — the preferred candidate for technical research in the first version. The discussion mentioned approximately 2,518 recipes, 12 professions, an update dated December 13, 2026, an MIT license, and support for sources and localization. These claims are not verified in this document. If the catalog is suitable and the terms permit redistribution, use it as an embedded dependency behind our own interface, with attribution. Do not assume every Vanilla record is automatically correct for Forever.
 
-**B. [ForeverDB](https://foreverdb.net/developers)** — кандидат на внешний структурированный источник. Ранее обсуждался возможный REST endpoint `https://foreverdb.net/api/v1/professions/enchanting`. Его работоспособность и условия использования должны быть подтверждены. При наличии подходящего API генератор вне игры может загрузить JSON и преобразовать его в Lua-таблицы. Игровой аддон не должен обращаться к REST напрямую.
+**B. [ForeverDB](https://foreverdb.net/developers)** — a candidate external structured data source. A possible REST endpoint, `https://foreverdb.net/api/v1/professions/enchanting`, was previously discussed. Its operation and terms of use must be confirmed. If a suitable API exists, an out-of-game generator can retrieve JSON and convert it into Lua tables. The in-game addon must not directly access REST.
 
-**C. [Wago Tools](https://wago.tools/)** и таблицы DB2 клиента — вариант самостоятельного генератора базы. В качестве возможного примера упоминался [ExcEssIv3/profit](https://github.com/ExcEssIv3/profit), где обсуждалась автоматическая генерация JSON/Lua. Изучить реальный код, доступность нужной сборки и лицензию. Такой путь даёт независимость от чужого UI и возможность регенерировать данные после патча, но не решает сам по себе проблему серверных источников добычи.
+**C. [Wago Tools](https://wago.tools/)** and client DB2 tables — an option for an independent catalog generator. [ExcEssIv3/profit](https://github.com/ExcEssIv3/profit) was mentioned as a possible example involving automated JSON/Lua generation. Investigate the actual code, availability of the required build, and license. This approach offers independence from third-party interfaces and the ability to regenerate data after patches, but does not by itself solve the problem of server-side acquisition sources.
 
-Дополнительные справочные сайты, использованные в прежних обсуждениях, — Wowhead Forever, WoW-Professions, Method и специализированные базы Forever. Это возможные средства проверки отдельных записей, а не разрешение на массовое копирование или обход ограничений источника.
+Other reference sites used in previous discussions include Wowhead Forever, WoW-Professions, Method, and specialized Forever databases. They are potential resources for verifying individual records, not authorization for bulk copying or circumventing source restrictions.
 
-Решение на старте: сначала проверить готовую библиотеку, параллельно определить, что можно надёжно получить из API клиента. Если готовый источник непригоден, выбрать альтернативу. Не составлять вручную весь каталог с нуля, если можно использовать легальный воспроизводимый источник.
+Initial decision: investigate the ready-made library first while determining what the client API can reliably provide. If the existing provider is unsuitable, choose an alternative. Do not manually compile the entire catalog from scratch if a lawful, reproducible source can be used.
 
-### 10.4. Архитектурный принцип
+### 10.4. Architectural Principle
 
 ```mermaid
 flowchart TD
-    A["Игровой API: персонаж и изучение"] --> D["Собственная модель Artisan Journey"]
-    B["Поставщик каталога: рецепты и источники"] --> D
-    C["SavedVariables: цели и история"] --> D
-    D --> E["Рецепты"]
-    D --> F["Мои цели"]
-    D --> G["Торговля"]
-    D --> H["JSON: экспорт и импорт"]
+    A["Game API: character and learned status"] --> D["Artisan Journey's own data model"]
+    B["Catalog provider: recipes and sources"] --> D
+    C["SavedVariables: goals and history"] --> D
+    D --> E["Recipes"]
+    D --> F["My Goals"]
+    D --> G["Trade"]
+    D --> H["JSON: export and import"]
 ```
 
-Отделить поставщика каталога от сканера персонажа, пользовательского состояния и UI. Возможность заменить библиотеку или генератор без переписывания интерфейса — обязательное архитектурное свойство. Учитывать источник и достоверность отдельных полей; при расхождении источников отдавать приоритет подтверждённым данным текущей сборки и не удалять пользовательские цели.
+Separate the catalog provider from the character scanner, user state, and UI. Being able to replace the library or generator without rewriting the interface is a required architectural property. Track the provenance and reliability of individual fields; in case of conflicting sources, prioritize confirmed data from the current build without deleting personal goals.
 
-Неизвестное поле остаётся неизвестным. Не генерировать фиктивные рецепты или успешные результаты сканирования. Каталог должен уметь переживать новые сборки игры; обновление версии базы не должно сбрасывать личные данные.
+An unknown field remains unknown. Do not generate fictional recipes or successful scan results. The catalog must accommodate new game builds; updating the database version must not reset personal data.
 
-### 10.5. Хранение
+### 10.5. Storage
 
-Использовать SavedVariables с версией схемы и безопасными миграциями. Каталог рецептов отделён от личного прогресса. Хранить профессии, цели, заметки и торговые записи для каждого персонажа отдельно, с учётом сервера и полных имён с фамилиями. Предпочитать устойчивые идентификаторы, если они доступны. В будущем возможно агрегированное представление семьи персонажей, но не смешение их изученных рецептов.
+Use SavedVariables with schema versioning and safe migrations. Keep the recipe catalog separate from personal progress. Store professions, goals, notes, and trade records separately for each character, taking realms and full names with surnames into account. Prefer durable identifiers where available. An aggregated view of the character family may be useful in the future, but learned recipe sets must not be mixed.
 
-Проверить сохранение при выходе, перезагрузке интерфейса, смене персонажа и обновлении аддона. В стандартной модели WoW сохранение SavedVariables на диск зависит от штатного выхода или reload; не обещать сохранение при аварийном завершении клиента.
+Verify persistence on logout, UI reload, character switching, and addon updates. In WoW's standard model, writing SavedVariables to disk depends on a normal logout or reload; do not promise persistence after a client crash.
 
-## 11. Дизайн и пользовательский опыт
+## 11. Design and User Experience
 
-Ориентир — собственные аддоны пользователя, прежде всего Names in Red: самостоятельное окно, атмосферный характер Warcraft, аккуратные карточки, читаемая типографика, минимально необходимое число элементов, ясная навигация.
+The reference is the owner's own addons, especially Names in Red: a standalone window, a Warcraft-inspired atmosphere, carefully designed cards, readable typography, the minimum necessary number of elements, and clear navigation.
 
-В ранних макетах использовались тёмные природные оттенки, приглушённое золото, оливковые/зелёные акценты, книга или журнал в качестве визуального мотива. Это направление дизайна, а не зафиксированная палитра или требование к конкретным текстурам.
+Early mockups used dark natural tones, muted gold, olive/green accents, and a book or journal as the visual motif. This is a design direction rather than a fixed palette or a requirement for specific textures.
 
-Для «Моих целей» — компактный список/карточки с названием, навыком, зоной, источником, личной причиной и понятным способом изменения порядка. Для завершённых — спокойное визуальное состояние, но сохранённая история. Для торговли — сводка, график, популярные чары и последние сделки. Каталог должен оставаться хорошо читаемым при большом числе рецептов.
+For My Goals, use a compact list/cards with the name, skill, zone, source, personal reason, and a clear means of changing the order. Completed goals should have a subdued visual state while retaining history. Trade should provide an overview, chart, popular enchants, and recent transactions. The catalog must remain legible even with many recipes.
 
-Не показывать в обычном режиме технический мусор: сырые ID, отладочные сообщения, служебные статусы поставщика. Диагностика — отдельный режим для разработки. Предусмотреть понятные пустые состояния, загрузку, неизвестные источники и ошибки сканирования.
+Do not display technical clutter in the normal interface: raw IDs, debug messages, or internal provider statuses. Diagnostics belong in a separate development mode. Provide clear empty states, loading states, unknown sources, and scan errors.
 
-Точные размеры окна, сетка, оформление, иконки и визуальные состояния утверждаются позже отдельными макетами. Не поручать инженеру окончательный дизайн без продуктового согласования.
+Exact window dimensions, grid, styling, icons, and visual states will be approved later through separate mockups. Do not delegate final design to the engineer without product approval.
 
-## 12. Долгосрочное развитие: игровой журнал
+## 12. Long-Term Development: Game Journal
 
-В будущем Artisan Journey может стать единым местом для личных планов, не связанных исключительно с профессиями.
+In the future, Artisan Journey may become a single place for personal plans that are not limited to professions.
 
-Возможные типы целей:
+Possible goal types:
 
-- Выбить желаемый предмет экипировки с определённого моба или босса.
-- Получить репутацию с фракцией.
-- Посетить локацию, пройти цепочку заданий или исследовать место.
-- Выполнить произвольную задачу, сохранить заметку или список покупок.
-- Записать личный план персонажа, завершить его вручную, сохранить в истории.
+- Obtain a desired piece of equipment from a particular mob or boss.
+- Earn reputation with a faction.
+- Visit a zone, complete a quest chain, or explore a location.
+- Complete a custom task, save a note, or create a shopping list.
+- Record a personal character plan, complete it manually, and retain it in history.
 
-Предпочтительно расширять общую модель целей типами сущностей и разными способами подтверждения завершения. Однако не нужно сразу строить сложный универсальный движок задач. Сначала prove the value на рецептах.
+Prefer extending the common goal model with different entity types and completion mechanisms. However, there is no need to build a complex universal task engine immediately. First prove the value with recipes.
 
-## 13. План релизов
+## 13. Release Roadmap
 
-Порядок ниже — предложенный роудмап, а не обязательный календарь. Номера могут быть пересмотрены после прототипа.
+The sequence below is a proposed roadmap, not a mandatory schedule. Version numbers may be revised after the prototype.
 
-| Версия | Результат |
+| Version | Outcome |
 | --- | --- |
-| 0.1.0 | Исследование API, выбор источника каталога, сканирование профессий, диагностика и диагностический JSON |
-| 0.2.0 | Полноценный каталог рецептов с собственным UI |
-| 0.3.0 | Персональные цели, ручная сортировка, автоматическое завершение, история |
-| 0.4.0 | Пользовательский экспорт и импорт JSON, удобный обмен с ChatGPT |
-| 0.5.0 | Подтверждённая регистрация сделок, история и статистика торговли |
-| 0.6.0 | Полировка интерфейса, локализация, расширение на остальные профессии |
-| 1.0.0 | Целостный личный помощник ремесленника, проверенный в живой игре |
-| Позднее | Общий игровой журнал, произвольные цели, спрос, карта и расширенный учёт прибыли по мере приоритизации |
+| 0.1.0 | API research, catalog source selection, profession scanning, diagnostics, and diagnostic JSON |
+| 0.2.0 | Full recipe catalog with a custom UI |
+| 0.3.0 | Personal goals, manual ordering, automatic completion, and history |
+| 0.4.0 | User-facing JSON export/import and convenient exchange with ChatGPT |
+| 0.5.0 | Verified transaction tracking, history, and trade statistics |
+| 0.6.0 | Interface polish, localization, and expansion to other professions |
+| 1.0.0 | A cohesive personal crafting companion validated in the actual game |
+| Later | General game journal, custom goals, demand signals, map, and expanded profit tracking as prioritized |
 
-Архитектурную поддержку остальных профессий, карт и произвольных целей предусмотреть, но полноценная реализация этих функций не должна блокировать первые версии. Конкретный порядок дополнительных возможностей определяется после использования основного продукта.
+Allow for other professions, maps, and custom goals in the architecture, but full implementation of those features must not block the first releases. The exact order of additional capabilities will be determined after using the core product.
 
-## 14. Первая инженерная итерация (0.1.0)
+## 14. First Engineering Iteration (0.1.0)
 
-Первый отдельный промпт для Codex посвящён техническому прототипу, не окончательному интерфейсу. Зафиксированная задача:
+The first separate prompt for Codex focuses on a technical prototype rather than the final interface. The recorded task is to:
 
-1. Исследовать актуальный API и штатный интерфейс профессий Forever, найти надёжное перечисление известных/неизвестных рецептов, события обновления и получения данных.
-2. Проверить LibProfessionDB и альтернативы, покрытие, лицензии, локализацию и архитектуру. Выбрать воспроизводимый источник каталога.
-3. Реализовать нормализованную модель данных с устойчивыми идентификаторами, отдельными статусами изучения/доступности, известными источниками и достоверностью.
-4. Реализовать SavedVariables с версионированием и раздельными данными персонажей.
-5. Сделать минимальное диагностическое окно по `/aj`: обнаруженные профессии; число записей каталога; число изученных, неизученных и неопределённых; список рецептов наложения чар; повторное сканирование; экспорт диагностики в JSON.
-6. Сохранить возможность расширения на другие профессии, не менять штатные фильтры без необходимости, не имитировать успешную работу фиктивными данными.
-7. Предоставить итог исследования, выбранное решение, список реализованного и конкретные сценарии проверки владельцем в реальном клиенте.
+1. Investigate the current API and default profession interface in Forever, and find reliable enumeration of known/unknown recipes, update events, and data retrieval mechanisms.
+2. Validate LibProfessionDB and alternatives, their coverage, licenses, localization, and architecture. Choose a reproducible catalog source.
+3. Implement a normalized data model with durable identifiers, separate learned/availability statuses, known sources, and reliability information.
+4. Implement versioned SavedVariables and separate character data.
+5. Create a minimal diagnostic window opened with `/aj`: detected professions; number of catalog entries; number of learned, unlearned, and unknown recipes; list of Enchanting recipes; rescan; and JSON diagnostic export.
+6. Preserve extensibility to other professions, avoid unnecessary changes to default filters, and never simulate successful operation with fictional data.
+7. Report the research findings, chosen solution, implemented functionality, and specific scenarios for the owner to test in the actual client.
 
-На этом этапе не реализовывать финальный визуальный стиль, полноценный роудмап, торговую статистику, игровой журнал или сторонние интеграции. Не выдавать статическую проверку кода за проверку в игре.
+Do not implement final visuals, the full roadmap, trade statistics, the game journal, or third-party integrations in this iteration. Do not present static code verification as in-game testing.
 
-## 15. Критерии успеха и проверка
+## 15. Success Criteria and Validation
 
-### 15.1. Технический прототип
+### 15.1. Technical Prototype
 
-- На Велене обнаруживаются реальные профессии и фактический навык.
-- Несколько известных рецептов (например, +7 ловкости на перчатки и +15 ловкости на двуручное оружие, если ещё изучены) сопоставляются с правильными IDs.
-- Неизвестные рецепты появляются в каталоге, но непроверенные статусы не становятся ложными отрицаниями.
-- Ручное пересканирование, открытие профессии и изучение нового рецепта дают корректное обновление.
-- Диагностический JSON можно скопировать и прочитать вне игры.
-- Перезагрузка интерфейса и смена персонажа не смешивают данные и не уничтожают прогресс.
-- Отсутствие источника или неполный каталог не приводит к выдуманной информации.
+- Velena's actual professions and current skill are detected.
+- Several known recipes (for example, +7 Agility on gloves and +15 Agility on two-handed weapons, if still learned) are mapped to the correct IDs.
+- Unlearned recipes appear in the catalog, but unverified statuses do not become false negatives.
+- A manual rescan, opening a profession, and learning a new recipe produce correct updates.
+- Diagnostic JSON can be copied and read outside the game.
+- Reloading the interface and switching characters do not mix data or destroy progress.
+- Missing source information or an incomplete catalog does not result in fictional data.
 
-### 15.2. Пользовательский MVP
+### 15.2. User-Facing MVP
 
-- Без внешнего сайта можно найти известный или неизвестный рецепт, понять его статус и доступные сведения об источнике.
-- Добавление в личные цели занимает одно понятное действие; порядок изменяется и сохраняется.
-- Подтверждённо изученный рецепт автоматически закрывает соответствующую цель, история остаётся.
-- Экспорт и обратный импорт позволяют продолжить планирование в новом чате без Excel и ручного обновления статусов.
-- Интерфейс не перегружен, не требует изучать техническую документацию и приятен владельцу при регулярном использовании.
+- Without an external website, the player can find a learned or unlearned recipe, understand its status, and see available source information.
+- Adding a personal goal takes one clear action; ordering can be changed and is preserved.
+- A confirmed learned recipe automatically completes its associated goal, and history remains available.
+- Export and reverse import allow planning to continue in a new chat without Excel or manual status updates.
+- The interface is not cluttered, does not require reading technical documentation, and is enjoyable for the owner to use regularly.
 
-### 15.3. Торговля
+### 15.3. Trade
 
-Проверить успешное платное и бесплатное зачарование, отмену, закрытие без подтверждения, обычный обмен деньгами/предметами, повторные события, несколько сделок с одним клиентом, неизвестный рецепт и разные способы оплаты/реагентов. Суммы и количество заказов должны совпадать с наблюдаемыми сделками; неясные случаи должны быть явно помечены или исключены. Исправление записи не должно создавать дубликаты.
+Test successful paid and free enchantments, cancellation, closure without confirmation, ordinary exchanges of money/items, repeated events, multiple trades with the same customer, an unknown recipe, and different payment/reagent arrangements. Amounts and order counts must agree with observed transactions; ambiguous cases must be explicitly marked or excluded. Correcting a record must not create duplicates.
 
-Главный продуктовый критерий — владелец предпочитает пользоваться Artisan Journey вместо разрозненных таблиц и неудобных интерфейсов. Метрики скачиваний или публичного роста не являются целями.
+The primary product success criterion is that the owner prefers Artisan Journey over scattered spreadsheets and inconvenient interfaces. Download counts or public growth metrics are not goals.
 
-## 16. Не входит в первоначальный объём
+## 16. Outside the Initial Scope
 
-- Поддержка Retail, других Classic-клиентов или серверов без отдельного решения.
-- Публичный релиз и массовая поддержка пользователей.
-- Автоматический фарм, торговля, закупки, отправка сообщений и обязательные ежедневные задачи.
-- Автоматическое подключение игрового Lua к ChatGPT или сторонний сервер.
-- Безусловно полный каталог без указания происхождения и ограничений данных.
-- Автоматический точный расчёт чистой прибыли без данных о реальной стоимости материалов.
-- Финальный дизайн в технической итерации.
-- Все виды произвольных игровых целей в первом релизе.
+- Support for Retail, other Classic clients, or other servers without a separate decision.
+- Public release and large-scale user support.
+- Automated farming, trading, purchasing, messaging, or mandatory daily tasks.
+- Automatic connection of in-game Lua to ChatGPT or an external server.
+- A supposedly complete catalog without documented provenance and data limitations.
+- Accurate automatic net profit calculations without data on actual material costs.
+- Final design during the technical iteration.
+- Every type of custom game goal in the first release.
 
-## 17. Открытые вопросы и риски
+## 17. Open Questions and Risks
 
-| Вопрос | Что нужно выяснить |
+| Question | What needs to be established |
 | --- | --- |
-| Полный каталог | Какие данные реально доступны на текущей сборке Forever; какой внешний источник законен, поддерживается и полон |
-| Источники формул | Есть ли достоверные координаты, требования, актуальные шансы и статус доступности; как отмечать расхождения |
-| Сканирование | Какие функции и события реально работают и когда данные готовы; можно ли перечислять неизвестные рецепты без изменения штатных фильтров |
-| Торговля | Надёжный сигнал завершения, сопоставление recipe ID, предмета, клиента и денег; неоднозначные обмены |
-| Карта | Как работает подход Names in Red в текущем клиенте; не использовать неподдерживаемую slash-команду |
-| JSON | Окончательная схема, режимы импорта, размер выгрузки, приватность, поведение при неизвестных IDs |
-| Дизайн | Конкретные размеры, макеты, палитра, способ сортировки, расположение дополнительных деталей |
-| Другие профессии | Какие особенности ремесленных API и источников потребуют отдельных адаптеров |
-| Актуальность данных | Обновление каталога после патчей, миграция IDs и сохранение личных целей |
+| Complete catalog | Which data is actually available in the current Forever build; which external source is lawful, maintained, and complete |
+| Formula sources | Whether reliable coordinates, requirements, current drop chances, and availability statuses exist; how to mark conflicts |
+| Scanning | Which functions and events actually work and when data is ready; whether unlearned recipes can be enumerated without changing default filters |
+| Trade | A reliable completion signal and matching recipe ID, item, customer, and money; ambiguous exchanges |
+| Map | How the Names in Red approach works in the current client; avoid unsupported slash commands |
+| JSON | Final schema, import modes, export size, privacy, and handling of unknown IDs |
+| Design | Specific dimensions, mockups, palette, ordering method, and placement of additional details |
+| Other professions | Which crafting API and source differences require separate adapters |
+| Data freshness | Catalog updates after patches, ID migrations, and preservation of personal goals |
 
-## 18. Итоговое видение
+## 18. Final Vision
 
-Игрок возвращается в Азерот, открывает Artisan Journey, видит свой список целей и выбирает, чем хочется заняться сегодня. Может отправиться в Осквернённый лес за репутацией и формулой, посетить торговую фракцию, зачаровать экипировку брату, продать услугу другому игроку или просто закрыть журнал и отправиться дальше по миру.
+The player returns to Azeroth, opens Artisan Journey, sees their list of goals, and chooses what they feel like doing today. They might travel to Felwood for reputation and a formula, visit a trade faction, enchant their brother's equipment, sell a service to another player, or simply close the journal and continue exploring the world.
 
-Аддон сам запоминает факты прогресса, а пользователь сохраняет свободу выбирать собственный путь. В этом его главная ценность.
+The addon remembers the facts of progression, while the player retains the freedom to choose their own path. That is its central value.
